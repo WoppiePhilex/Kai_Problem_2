@@ -1,0 +1,38 @@
+import random as ra
+
+x = int(input())
+y = int(input())
+
+rp = ra.randint(1,x)
+rx1 = x - rp
+rx2 = abs(1 - rp)
+
+for _ in range(y):
+    if rx2 == 0 and rx1 == x - 1:
+        rc = ra.choice([1,2])
+        if rc == 1:
+            print(f"<!{'-' * (rx2)}*{'-' * (rx1)}!>")
+        elif rc == 2:
+            rx1 -= 1 
+            rx2 += 1
+            print(f"<!{'-' * (rx2)}*{'-' * (rx1)}!>")
+    elif rx2 == x - 1 and rx1 == 0:
+        rc = ra.choice([1,2])
+        if rc == 1:
+            print(f"<!{'-' * (rx2)}*{'-' * (rx1)}!>")
+        elif rc == 2:
+            rx1 += 1 
+            rx2 -= 1
+            print(f"<!{'-' * (rx2)}*{'-' * (rx1)}!>")
+    else:
+        rc = ra.choice([1,2,3])
+        if rc == 1:
+            print(f"<!{'-' * (rx2)}*{'-' * (rx1)}!>")
+        elif rc == 2:
+            rx1 += 1 
+            rx2 -= 1
+            print(f"<!{'-' * (rx2)}*{'-' * (rx1)}!>")
+        elif rc == 3:
+            rx1 -= 1 
+            rx2 += 1
+            print(f"<!{'-' * (rx2)}*{'-' * (rx1)}!>")
